@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<!-- saved from url=(0063)https://486a822d-6e53-486d-8c5c-9fc930e9abc1.preview.qwenlm.io/ -->
+<html lang="ru"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <script type="module">import { injectIntoGlobalHook } from "/@react-refresh";
+injectIntoGlobalHook(window);
+window.$RefreshReg$ = () => {};
+window.$RefreshSig$ = () => (type) => type;</script>
+
+  <script type="module" src="./client"></script>
+
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>Калькулятор покупателя</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 16px;
+            color: #ffffff;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #e94560;
+            margin-bottom: 4px;
+        }
+
+        .header p {
+            font-size: 13px;
+            color: #a0a0b0;
+        }
+
+        .calculator {
+            width: 100%;
+            max-width: 400px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 24px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 13px;
+            color: #a0a0b0;
+            margin-bottom: 8px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 16px 60px 16px 16px;
+            font-size: 20px;
+            font-weight: 600;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            outline: none;
+            transition: all 0.3s ease;
+            -webkit-appearance: none;
+        }
+
+        .input-wrapper input:focus {
+            border-color: #e94560;
+            background: rgba(233, 69, 96, 0.05);
+            box-shadow: 0 0 20px rgba(233, 69, 96, 0.15);
+        }
+
+        .input-wrapper input::placeholder {
+            color: #555;
+            font-weight: 400;
+        }
+
+        .input-unit {
+            position: absolute;
+            right: 16px;
+            font-size: 14px;
+            color: #888;
+            font-weight: 500;
+            pointer-events: none;
+        }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(233, 69, 96, 0.3), transparent);
+            margin: 24px 0;
+        }
+
+        .result-section {
+            background: linear-gradient(135deg, rgba(233, 69, 96, 0.1), rgba(233, 69, 96, 0.05));
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid rgba(233, 69, 96, 0.2);
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .result-row:last-child {
+            margin-bottom: 0;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .result-label {
+            font-size: 14px;
+            color: #a0a0b0;
+        }
+
+        .result-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .result-value.highlight {
+            font-size: 24px;
+            color: #e94560;
+        }
+
+        .result-value.discount {
+            color: #4ecdc4;
+        }
+
+        .weight-section {
+            margin-top: 20px;
+        }
+
+        .weight-section .input-group {
+            margin-bottom: 16px;
+        }
+
+        .quick-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+
+        .quick-btn {
+            padding: 8px 14px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #fff;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .quick-btn:active {
+            background: rgba(233, 69, 96, 0.3);
+            border-color: #e94560;
+            transform: scale(0.95);
+        }
+
+        .total-section {
+            margin-top: 20px;
+            background: linear-gradient(135deg, rgba(78, 205, 196, 0.1), rgba(78, 205, 196, 0.05));
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid rgba(78, 205, 196, 0.2);
+            text-align: center;
+        }
+
+        .total-label {
+            font-size: 14px;
+            color: #a0a0b0;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .total-value {
+            font-size: 36px;
+            font-weight: 800;
+            color: #4ecdc4;
+        }
+
+        .total-savings {
+            margin-top: 8px;
+            font-size: 14px;
+            color: #e94560;
+            font-weight: 500;
+        }
+
+        .reset-btn {
+            width: 100%;
+            margin-top: 20px;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #fff;
+            background: linear-gradient(135deg, #e94560, #c23152);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .reset-btn:active {
+            transform: scale(0.97);
+            box-shadow: 0 5px 20px rgba(233, 69, 96, 0.4);
+        }
+
+        .history-section {
+            width: 100%;
+            max-width: 400px;
+            margin-top: 20px;
+        }
+
+        .history-title {
+            font-size: 14px;
+            color: #a0a0b0;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .history-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .history-item-info {
+            font-size: 13px;
+            color: #ccc;
+        }
+
+        .history-item-total {
+            font-size: 15px;
+            font-weight: 700;
+            color: #4ecdc4;
+        }
+
+        @media (max-width: 360px) {
+            .calculator {
+                padding: 18px 14px;
+            }
+            .total-value {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🛒 Калькулятор покупателя</h1>
+        <p>Рассчитайте стоимость перед покупкой</p>
+    </div>
+
+    <div class="calculator">
+        <!-- Цена за 100 грамм -->
+        <div class="input-group">
+            <label>💰 Цена за 100 грамм</label>
+            <div class="input-wrapper">
+                <input type="number" id="pricePer100" placeholder="0.00" inputmode="decimal" step="0.01" min="0">
+                <span class="input-unit">сум</span>
+            </div>
+        </div>
+
+        <!-- Цена за килограмм (авто) -->
+        <div class="input-group">
+            <label>📦 Цена за 1 килограмм</label>
+            <div class="input-wrapper">
+                <input type="text" id="pricePerKg" readonly="" placeholder="авто">
+                <span class="input-unit">сум</span>
+            </div>
+        </div>
+
+        <!-- Процент скидки -->
+        <div class="input-group">
+            <label>🏷️ Скидка</label>
+            <div class="input-wrapper">
+                <input type="number" id="discount" placeholder="0" inputmode="numeric" step="1" min="0" max="100">
+                <span class="input-unit">%</span>
+            </div>
+            <div class="quick-buttons">
+                <button class="quick-btn" onclick="setDiscount(5)">5%</button>
+                <button class="quick-btn" onclick="setDiscount(10)">10%</button>
+                <button class="quick-btn" onclick="setDiscount(15)">15%</button>
+                <button class="quick-btn" onclick="setDiscount(20)">20%</button>
+                <button class="quick-btn" onclick="setDiscount(30)">30%</button>
+                <button class="quick-btn" onclick="setDiscount(50)">50%</button>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Результаты -->
+        <div class="result-section">
+            <div class="result-row">
+                <span class="result-label">Цена за 100г:</span>
+                <span class="result-value" id="resPrice100">0 сум</span>
+            </div>
+            <div class="result-row">
+                <span class="result-label">Цена за 1 кг:</span>
+                <span class="result-value" id="resPriceKg">0 сум</span>
+            </div>
+            <div class="result-row">
+                <span class="result-label">Скидка:</span>
+                <span class="result-value discount" id="resDiscount">0%</span>
+            </div>
+            <div class="result-row">
+                <span class="result-label">Цена за 1 кг со скидкой:</span>
+                <span class="result-value highlight" id="resFinalKg">0 сум</span>
+            </div>
+        </div>
+
+        <!-- Вес товара -->
+        <div class="weight-section">
+            <div class="input-group">
+                <label>⚖️ Вес покупки (грамм)</label>
+                <div class="input-wrapper">
+                    <input type="number" id="weight" placeholder="0" inputmode="numeric" step="1" min="0">
+                    <span class="input-unit">г</span>
+                </div>
+                <div class="quick-buttons">
+                    <button class="quick-btn" onclick="setWeight(100)">100г</button>
+                    <button class="quick-btn" onclick="setWeight(250)">250г</button>
+                    <button class="quick-btn" onclick="setWeight(500)">500г</button>
+                    <button class="quick-btn" onclick="setWeight(750)">750г</button>
+                    <button class="quick-btn" onclick="setWeight(1000)">1 кг</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Итоговая стоимость -->
+        <div class="total-section">
+            <div class="total-label">Итого к оплате</div>
+            <div class="total-value" id="totalPrice">0 сум</div>
+            <div class="total-savings" id="savings"></div>
+        </div>
+
+        <!-- Кнопка сброса -->
+        <button class="reset-btn" onclick="resetAll()">🔄 Сбросить всё</button>
+    </div>
+
+    <!-- История -->
+    <div class="history-section" id="historySection" style="display: none;">
+        <div class="history-title">📋 Последние расчёты</div>
+        <div id="historyList"></div>
+    </div>
+
+    <script>
+        const pricePer100Input = document.getElementById('pricePer100');
+        const pricePerKgInput = document.getElementById('pricePerKg');
+        const discountInput = document.getElementById('discount');
+        const weightInput = document.getElementById('weight');
+
+        const resPrice100 = document.getElementById('resPrice100');
+        const resPriceKg = document.getElementById('resPriceKg');
+        const resDiscount = document.getElementById('resDiscount');
+        const resFinalKg = document.getElementById('resFinalKg');
+        const totalPrice = document.getElementById('totalPrice');
+        const savings = document.getElementById('savings');
+
+        let history = JSON.parse(localStorage.getItem('calcHistory') || '[]');
+
+        function formatNumber(num) {
+            if (isNaN(num) || num === 0) return '0';
+            return num.toLocaleString('ru-RU', { maximumFractionDigits: 2 });
+        }
+
+        function calculate() {
+            const price100 = parseFloat(pricePer100Input.value) || 0;
+            const discount = parseFloat(discountInput.value) || 0;
+            const weight = parseFloat(weightInput.value) || 0;
+
+            // Цена за кг = цена за 100г * 10
+            const priceKg = price100 * 10;
+
+            // Цена за кг со скидкой
+            const priceKgDiscount = priceKg * (1 - discount / 100);
+
+            // Итоговая стоимость за указанный вес
+            const total = (priceKgDiscount * weight) / 1000;
+
+            // Стоимость без скидки
+            const totalWithoutDiscount = (priceKg * weight) / 1000;
+
+            // Экономия
+            const saved = totalWithoutDiscount - total;
+
+            // Обновляем поле цены за кг
+            pricePerKgInput.value = priceKg > 0 ? formatNumber(priceKg) : '';
+
+            // Обновляем результаты
+            resPrice100.textContent = formatNumber(price100) + ' сум';
+            resPriceKg.textContent = formatNumber(priceKg) + ' сум';
+            resDiscount.textContent = discount + '%';
+            resFinalKg.textContent = formatNumber(priceKgDiscount) + ' сум';
+
+            // Итог
+            totalPrice.textContent = formatNumber(total) + ' сум';
+
+            if (saved > 0 && discount > 0) {
+                savings.textContent = 'Вы экономите: ' + formatNumber(saved) + ' сум';
+                savings.style.display = 'block';
+            } else {
+                savings.style.display = 'none';
+            }
+        }
+
+        function setDiscount(value) {
+            discountInput.value = value;
+            calculate();
+        }
+
+        function setWeight(value) {
+            weightInput.value = value;
+            calculate();
+        }
+
+        function resetAll() {
+            pricePer100Input.value = '';
+            pricePerKgInput.value = '';
+            discountInput.value = '';
+            weightInput.value = '';
+            calculate();
+        }
+
+        function saveToHistory() {
+            const price100 = parseFloat(pricePer100Input.value) || 0;
+            const discount = parseFloat(discountInput.value) || 0;
+            const weight = parseFloat(weightInput.value) || 0;
+
+            if (price100 === 0 || weight === 0) return;
+
+            const priceKg = price100 * 10;
+            const priceKgDiscount = priceKg * (1 - discount / 100);
+            const total = (priceKgDiscount * weight) / 1000;
+
+            const item = {
+                price100,
+                discount,
+                weight,
+                total,
+                date: new Date().toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
+            };
+
+            history.unshift(item);
+            if (history.length > 5) history.pop();
+            localStorage.setItem('calcHistory', JSON.stringify(history));
+            renderHistory();
+        }
+
+        function renderHistory() {
+            const section = document.getElementById('historySection');
+            const list = document.getElementById('historyList');
+
+            if (history.length === 0) {
+                section.style.display = 'none';
+                return;
+            }
+
+            section.style.display = 'block';
+            list.innerHTML = history.map(item => `
+                <div class="history-item">
+                    <div class="history-item-info">
+                        ${formatNumber(item.price100)} сум/100г | ${item.weight}г | -${item.discount}%
+                        <br><small style="color:#666">${item.date}</small>
+                    </div>
+                    <div class="history-item-total">${formatNumber(item.total)} сум</div>
+                </div>
+            `).join('');
+        }
+
+        // Сохранение при потере фокуса
+        pricePer100Input.addEventListener('blur', saveToHistory);
+        weightInput.addEventListener('blur', saveToHistory);
+
+        // Пересчёт при вводе
+        pricePer100Input.addEventListener('input', calculate);
+        discountInput.addEventListener('input', calculate);
+        weightInput.addEventListener('input', calculate);
+
+        // Инициализация
+        renderHistory();
+    </script>
+
+
+</body></html>
